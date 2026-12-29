@@ -1,0 +1,70 @@
+{
+  "name": "AML Polyglot Intelligence Perspective",
+  "version": "1.0",
+  "categories": [
+    {
+      "name": "Account",
+      "labels": ["Account"],
+      "color": "#E63946",
+      "size": 1.2,
+      "caption": ["account_id", "pagerank"],
+      "ruleBasedStyling": [
+        { "property": "is_suspicious", "operator": "equals", "value": true, "color": "#D62828", "size": 1.8 },
+        { "property": "is_suspicious", "operator": "equals", "value": false, "color": "#457B9D", "size": 1.0 }
+      ]
+    },
+    {
+      "name": "Entity",
+      "labels": ["Entity"],
+      "color": "#2A9D8F",
+      "size": 1.3,
+      "caption": ["entity_name"]
+    },
+    {
+      "name": "Bank",
+      "labels": ["Bank"],
+      "color": "#264653",
+      "size": 1.5,
+      "caption": ["bank_name"]
+    },
+    {
+      "name": "Country",
+      "labels": ["Country"],
+      "color": "#F4A261",
+      "size": 1.6,
+      "caption": ["name"]
+    },
+    {
+      "name": "Transaction",
+      "labels": ["Transaction"],
+      "color": "#E9C46A",
+      "size": 0.9,
+      "caption": ["laundering_type", "amount_usd"]
+    },
+    {
+      "name": "LaunderingCase",
+      "labels": ["LaunderingCase"],
+      "color": "#9B5DE5",
+      "size": 1.7,
+      "caption": ["case_id", "pattern_type"]
+    }
+  ],
+  "searchPhrases": [
+    {
+      "name": "Show 3-Hop Laundering Cycles",
+      "cypher": "MATCH p=(a:Account)-[r1:TRANSFERRED_TO {is_laundering:true}]->(b:Account)-[r2:TRANSFERRED_TO {is_laundering:true}]->(c:Account)-[r3:TRANSFERRED_TO {is_laundering:true}]->(a) RETURN p LIMIT 10"
+    },
+    {
+      "name": "Inspect Laundering Case $case_id",
+      "cypher": "MATCH p=(c:LaunderingCase {case_id: $case_id})<-[:PART_OF]-(t:Transaction)<-[:SENT]-(a:Account), (t)-[:RECEIVED_BY]->(b:Account) RETURN p"
+    },
+    {
+      "name": "Top Mule Hub Ego Network ($account_id)",
+      "cypher": "MATCH p=(a:Account {account_id: $account_id})-[:TRANSFERRED_TO*1..2]-(n:Account) RETURN p LIMIT 50"
+    },
+    {
+      "name": "High-Risk Country Corridors",
+      "cypher": "MATCH p=(s:Country)-[c:CORRIDOR_TO]->(r:Country) WHERE s <> r AND c.laundering_rate > 0.02 RETURN p"
+    }
+  ]
+}

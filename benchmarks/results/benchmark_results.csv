@@ -1,0 +1,6 @@
+category,workload,mongodb_ms,neo4j_ms,winner,speedup_factor,mongo_metric,neo4j_metric
+Multi-Hop Traversal,2-Hop Suspicious Reachability (5 seeds),13.61,30.47,MongoDB,2.24,226,907
+Multi-Hop Traversal,3-Hop Suspicious Reachability (5 seeds),15.75,31.07,MongoDB,1.97,506,1186
+Multi-Hop Traversal,4-Hop Suspicious Reachability (5 seeds),16.27,31.55,MongoDB,1.94,733,1366
+Analytical Rollup,1M Tx Volume & Laundering Rollup by Source,1631.42,1396.03,Neo4j,1.17,1000000,1000000
+Analytical Rollup,Top-10 Banks by USD Volume (500K IBM Tx),2620.48,1680.35,Neo4j,1.56,10,10

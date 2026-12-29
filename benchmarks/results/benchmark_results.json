@@ -1,0 +1,81 @@
+{
+  "seeds": [
+    "80F1AF380",
+    "100428A08",
+    "803B24460",
+    "80B1BF360",
+    "8000B8AB0"
+  ],
+  "benchmarks": [
+    {
+      "category": "Multi-Hop Traversal",
+      "workload": "2-Hop Suspicious Reachability (5 seeds)",
+      "mongodb_ms": 13.61,
+      "neo4j_ms": 30.47,
+      "winner": "MongoDB",
+      "speedup_factor": 2.24,
+      "mongo_metric": 226,
+      "neo4j_metric": 907
+    },
+    {
+      "category": "Multi-Hop Traversal",
+      "workload": "3-Hop Suspicious Reachability (5 seeds)",
+      "mongodb_ms": 15.75,
+      "neo4j_ms": 31.07,
+      "winner": "MongoDB",
+      "speedup_factor": 1.97,
+      "mongo_metric": 506,
+      "neo4j_metric": 1186
+    },
+    {
+      "category": "Multi-Hop Traversal",
+      "workload": "4-Hop Suspicious Reachability (5 seeds)",
+      "mongodb_ms": 16.27,
+      "neo4j_ms": 31.55,
+      "winner": "MongoDB",
+      "speedup_factor": 1.94,
+      "mongo_metric": 733,
+      "neo4j_metric": 1366
+    },
+    {
+      "category": "Analytical Rollup",
+      "workload": "1M Tx Volume & Laundering Rollup by Source",
+      "mongodb_ms": 1631.42,
+      "neo4j_ms": 1396.03,
+      "winner": "Neo4j",
+      "speedup_factor": 1.17,
+      "mongo_metric": 1000000,
+      "neo4j_metric": 1000000
+    },
+    {
+      "category": "Analytical Rollup",
+      "workload": "Top-10 Banks by USD Volume (500K IBM Tx)",
+      "mongodb_ms": 2620.48,
+      "neo4j_ms": 1680.35,
+      "winner": "Neo4j",
+      "speedup_factor": 1.56,
+      "mongo_metric": 10,
+      "neo4j_metric": 10
+    }
+  ],
+  "neo4j_profile_audit": [
+    {
+      "query": "Indexed Account Lookup",
+      "db_hits": 0,
+      "result_available_ms": 2,
+      "result_consumed_ms": 2
+    },
+    {
+      "query": "Suspicious 3-Hop Cycle Detection",
+      "db_hits": 0,
+      "result_available_ms": 1,
+      "result_consumed_ms": 186
+    },
+    {
+      "query": "High-Risk Country Corridors",
+      "db_hits": 0,
+      "result_available_ms": 2,
+      "result_consumed_ms": 3
+    }
+  ]
+}

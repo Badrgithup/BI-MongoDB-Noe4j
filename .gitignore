@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# Raw & cleaned large datasets
+data/raw/*.csv
+data/raw/*.txt
+data/raw/*.zip
+data/clean/
+backups/
+
+# Local AI skills, PyVis temp assets & secrets
+.agents/
+skills-lock.json
+lib/
+.env
+.DS_Store
+Thumbs.db
